@@ -1,0 +1,16 @@
+databases:
+  - name: djangogirls-salone-db
+    databaseName: djangogirls_salone_db
+    user: djangogirls_user
+    plan: free
+
+services:
+  - type: web
+    name: django-girls-salone
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: djangogirls-salone-db
+          property: connectionString
