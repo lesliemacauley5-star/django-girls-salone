@@ -212,10 +212,13 @@ $loginExists    = is_file($publicDir . '/login.php');
             </div>
 
             <?php
-                $scheme     = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+                $isHttps    = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                           || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+                $scheme     = $isHttps ? 'https' : 'http';
                 $host       = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
                 $currentUrl = $scheme . '://' . $host . '/';
-                $liveQrSrc  = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' . rawurlencode($currentUrl);
+                $isLocal    = str_starts_with($host, 'localhost') || str_starts_with($host, '127.0.0.1');
+                $liveQrSrc  = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=' . rawurlencode($currentUrl);
             ?>
 
             <div class="row g-4 justify-content-center">
@@ -227,6 +230,11 @@ $loginExists    = is_file($publicDir . '/login.php');
                              class="img-fluid rounded-3 border p-2 bg-white mb-3"
                              style="max-width: 190px;">
                         <div class="small text-muted text-break"><?= e($currentUrl) ?></div>
+                        <?php if ($isLocal): ?>
+                            <div class="small text-warning-emphasis mt-2">
+                                <em>Note: <code>localhost</code> only opens on this PC. Open your live Render URL to scan on smartphones.</em>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
 
