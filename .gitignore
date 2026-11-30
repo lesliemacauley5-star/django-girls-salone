@@ -1,0 +1,8 @@
+# Private database credentials
+config/database.php
+
+# User-uploaded files
+uploads/
+
+# Log files
+*.log

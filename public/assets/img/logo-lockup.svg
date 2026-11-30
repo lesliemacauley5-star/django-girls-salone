@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="Django Girls Salone">
+  <!-- Orange square brand mark matching sampled #F7941D -->
+  <rect x="2" y="4" width="56" height="56" rx="12" fill="#F7941D"/>
+  <text x="30" y="29" text-anchor="middle" font-family="Poppins, Nunito, Segoe UI, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF" letter-spacing="-0.4">django</text>
+  <text x="30" y="48" text-anchor="middle" font-family="Nunito, Poppins, Segoe UI, sans-serif" font-weight="600" font-size="16" fill="#FFFFFF">girls</text>
+  <!-- Wordmark -->
+  <text x="72" y="31" font-family="Poppins, Nunito, Segoe UI, sans-serif" font-weight="700" font-size="20" fill="#1A1A1A">Django Girls</text>
+  <text x="72" y="51" font-family="Poppins, Nunito, Segoe UI, sans-serif" font-weight="600" font-size="14" fill="#C67617" letter-spacing="1.4">SALONE</text>
+</svg>

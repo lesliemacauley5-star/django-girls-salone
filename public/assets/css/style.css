@@ -1,0 +1,449 @@
+/* ==========================================================================
+   Django Girls Salone – Brand Design System & Responsive Stylesheet
+   ========================================================================== */
+
+:root {
+    /* Exact sampled orange from supplied Django Girls logo (RGB 247, 148, 29) */
+    --brand-orange: #F7941D;
+    /* ~20% darker orange for hover states, links, and accents */
+    --brand-orange-dark: #C67617;
+    /* High-contrast charcoal for headings, body text, and text on orange buttons */
+    --brand-charcoal: #1A1A1A;
+    --brand-muted: #52525B;
+    --brand-white: #FFFFFF;
+    --brand-warm-light: #FFF7ED;
+    --brand-light-grey: #F3F4F6;
+    --brand-border: #E5E7EB;
+
+    /* Typography */
+    --font-heading: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    /* Radii & Shadows */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --shadow-sm: 0 2px 8px rgba(26, 26, 26, 0.06);
+    --shadow-md: 0 10px 30px rgba(26, 26, 26, 0.08);
+    --shadow-orange: 0 10px 24px rgba(247, 148, 29, 0.25);
+}
+
+/* Base typography & layout */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--brand-charcoal);
+    background-color: var(--brand-white);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-heading);
+    color: var(--brand-charcoal);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+a {
+    color: var(--brand-orange-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--brand-charcoal);
+}
+
+/* ==========================================================================
+   Buttons (Charcoal text on Orange background for strong WCAG contrast)
+   ========================================================================== */
+.btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.65rem 1.35rem;
+    transition: all 0.2s ease;
+}
+
+.btn-brand {
+    background-color: var(--brand-orange);
+    border: 2px solid var(--brand-orange);
+    color: var(--brand-charcoal);
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    background-color: var(--brand-orange-dark);
+    border-color: var(--brand-orange-dark);
+    color: var(--brand-white);
+    box-shadow: var(--shadow-orange);
+    transform: translateY(-1px);
+}
+
+.btn-brand-outline {
+    background-color: transparent;
+    border: 2px solid var(--brand-charcoal);
+    color: var(--brand-charcoal);
+}
+
+.btn-brand-outline:hover,
+.btn-brand-outline:focus {
+    background-color: var(--brand-charcoal);
+    border-color: var(--brand-charcoal);
+    color: var(--brand-white);
+    transform: translateY(-1px);
+}
+
+.btn-charcoal {
+    background-color: var(--brand-charcoal);
+    border: 2px solid var(--brand-charcoal);
+    color: var(--brand-white);
+}
+
+.btn-charcoal:hover,
+.btn-charcoal:focus {
+    background-color: #333333;
+    border-color: #333333;
+    color: var(--brand-white);
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.dg-navbar {
+    background-color: var(--brand-white);
+    border-bottom: 1px solid var(--brand-border);
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.dg-navbar .navbar-brand img {
+    height: 44px;
+    width: auto;
+    display: block;
+}
+
+.dg-navbar .nav-link {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.94rem;
+    color: var(--brand-charcoal);
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dg-navbar .nav-link:hover,
+.dg-navbar .nav-link.active {
+    background-color: var(--brand-warm-light);
+    color: var(--brand-orange-dark);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.dg-hero {
+    background: linear-gradient(135deg, var(--brand-warm-light) 0%, var(--brand-white) 62%, #FFEDD5 100%);
+    padding: 4.5rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.dg-tagline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--brand-white);
+    border: 1.5px solid var(--brand-orange);
+    color: var(--brand-charcoal);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+}
+
+.dg-tagline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--brand-orange);
+    display: inline-block;
+}
+
+.dg-hero-title {
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    line-height: 1.18;
+}
+
+.dg-hero-highlight {
+    color: var(--brand-orange-dark);
+}
+
+.dg-hero-art-card {
+    background-color: var(--brand-white);
+    border: 2px solid rgba(247, 148, 29, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    text-align: center;
+}
+
+.dg-hero-art-card::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: calc(var(--radius-lg) - 6px);
+    background: radial-gradient(circle at 50% 45%, rgba(247, 148, 29, 0.22), rgba(255, 247, 237, 0.1) 70%);
+    z-index: 0;
+}
+
+.dg-hero-silhouette {
+    position: relative;
+    z-index: 1;
+    max-height: 360px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    display: block;
+    filter: drop-shadow(0 12px 18px rgba(26, 26, 26, 0.12));
+}
+
+/* ==========================================================================
+   Sections & Cards
+   ========================================================================== */
+.dg-section {
+    padding: 4.5rem 0;
+}
+
+.dg-section-warm {
+    background-color: var(--brand-warm-light);
+}
+
+.dg-section-grey {
+    background-color: var(--brand-light-grey);
+}
+
+.dg-section-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--brand-orange-dark);
+    margin-bottom: 0.5rem;
+}
+
+.dg-card {
+    background-color: var(--brand-white);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    height: 100%;
+}
+
+.dg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-orange);
+}
+
+.dg-icon-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 0.9rem;
+    background-color: var(--brand-warm-light);
+    border: 1px solid rgba(247, 148, 29, 0.35);
+    color: var(--brand-orange-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.1rem;
+}
+
+.dg-logo-frame {
+    background-color: var(--brand-warm-light);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(247, 148, 29, 0.25);
+}
+
+.dg-logo-frame img {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.dg-placeholder-note {
+    background-color: var(--brand-warm-light);
+    border-left: 4px solid var(--brand-orange);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    font-size: 0.92rem;
+    color: var(--brand-charcoal);
+}
+
+.dg-cta-banner {
+    background: linear-gradient(135deg, var(--brand-charcoal) 0%, #2D2A26 100%);
+    color: var(--brand-white);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2.25rem;
+    box-shadow: var(--shadow-md);
+}
+
+.dg-cta-banner h2,
+.dg-cta-banner p {
+    color: var(--brand-white);
+}
+
+/* ==========================================================================
+   Avatars & Empty States
+   ========================================================================== */
+.dg-avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--brand-orange);
+}
+
+.dg-avatar-lg {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--brand-orange);
+}
+
+.dg-badge-brand {
+    background-color: var(--brand-orange);
+    color: var(--brand-charcoal);
+    font-weight: 700;
+    padding: 0.35em 0.7em;
+}
+
+.dg-chip {
+    display: inline-block;
+    background-color: var(--brand-warm-light);
+    color: var(--brand-charcoal);
+    border: 1px solid rgba(247, 148, 29, 0.45);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.dg-chip-grey {
+    background-color: var(--brand-light-grey);
+    border-color: var(--brand-border);
+}
+
+.dg-progress {
+    height: 1.15rem;
+    border-radius: 999px;
+    background-color: var(--brand-light-grey);
+    overflow: hidden;
+}
+
+.dg-progress .progress-bar {
+    background-color: var(--brand-orange);
+    color: var(--brand-charcoal);
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+.dg-stat-card {
+    border-top: 4px solid var(--brand-orange);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.dg-footer {
+    background-color: var(--brand-charcoal);
+    color: #E5E7EB;
+    padding: 3.5rem 0 2rem;
+    margin-top: auto;
+}
+
+.dg-footer h6 {
+    color: var(--brand-white);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.dg-footer a {
+    color: #D4D4D8;
+    font-size: 0.92rem;
+}
+
+.dg-footer a:hover {
+    color: var(--brand-orange);
+}
+
+.dg-footer-divider {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .dg-hero {
+        padding: 3rem 0;
+        text-align: center;
+    }
+
+    .dg-hero .d-flex.flex-wrap {
+        justify-content: center;
+    }
+
+    .dg-hero-silhouette {
+        max-height: 280px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .dg-section {
+        padding: 3rem 0;
+    }
+
+    .dg-cta-banner {
+        padding: 2rem 1.25rem;
+    }
+}
+
+@media print {
+    header, footer, .no-print {
+        display: none !important;
+    }
+    body, main {
+        background: #FFFFFF !important;
+    }
+    .dg-card {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+        break-inside: avoid;
+    }
+}
