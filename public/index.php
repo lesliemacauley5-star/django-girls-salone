@@ -211,30 +211,19 @@ $loginExists    = is_file($publicDir . '/login.php');
                 </p>
             </div>
 
-            <?php
-                $isHttps    = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-                           || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-                $scheme     = $isHttps ? 'https' : 'http';
-                $host       = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
-                $currentUrl = $scheme . '://' . $host . '/';
-                $isLocal    = str_starts_with($host, 'localhost') || str_starts_with($host, '127.0.0.1');
-                $liveQrSrc  = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&data=' . rawurlencode($currentUrl);
-            ?>
-
             <div class="row g-4 justify-content-center">
                 <div class="col-sm-6 col-md-5 col-lg-4">
                     <div class="dg-card text-center p-4">
                         <h3 class="h6 mb-3"><i class="bi bi-qr-code me-2" style="color: var(--brand-orange-dark);"></i>Live System QR Code</h3>
-                        <img src="<?= e($liveQrSrc) ?>"
+                        <img src="assets/img/qr-live-system.png"
                              alt="QR Code to Django Girls Salone Live System"
                              class="img-fluid rounded-3 border p-2 bg-white mb-3"
                              style="max-width: 190px;">
-                        <div class="small text-muted text-break"><?= e($currentUrl) ?></div>
-                        <?php if ($isLocal): ?>
-                            <div class="small text-warning-emphasis mt-2">
-                                <em>Note: <code>localhost</code> only opens on this PC. Open your live Render URL to scan on smartphones.</em>
-                            </div>
-                        <?php endif; ?>
+                        <div class="small">
+                            <a href="https://django-girls-salone.onrender.com" target="_blank" rel="noopener noreferrer" class="fw-semibold">
+                                django-girls-salone.onrender.com
+                            </a>
+                        </div>
                     </div>
                 </div>
 

@@ -93,7 +93,7 @@ Paste the rendered PNG/SVG exports of the 4 Mermaid diagrams from [docs/system_a
 
 ## Section 6 – Final Product
 - **Final Product Screenshots:** Include 1 desktop hero + 1 mobile responsive view (`375px` DevTools screenshot) + 1 Admin Analytics screenshot.
-- **Live System Link:** `[INSERT LIVE RENDER URL]`
+- **Live System Link:** `https://django-girls-salone.onrender.com`
 - **GitHub Repository:** `https://github.com/lesliemacauley5-star/django-girls-salone`
-- **QR Code to Live System:** `[INSERT QR CODE IMAGE FOR LIVE SYSTEM – also auto-displayed on your live homepage]`
+- **QR Code to Live System:** `docs/qr-live-system.png`
 - **QR Code to GitHub Repository:** `docs/qr-github.png`

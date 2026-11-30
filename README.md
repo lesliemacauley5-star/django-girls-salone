@@ -4,6 +4,7 @@
 **Institution:** Limkokwing University of Creative Technology, Sierra Leone (Faculty of ICT, Semester 05)  
 **Tech Stack:** PHP 8+, PostgreSQL 17 (`PDO_PGSQL`), HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js (CDN)  
 **Database Name:** `djangogirls_salone_db`  
+**Live System URL:** https://django-girls-salone.onrender.com  
 **Contact:** `djangogirlssalone@gmail.com` | `+232 74 029 471` | Freetown, Sierra Leone
 
 ---
