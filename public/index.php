@@ -199,6 +199,56 @@ $loginExists    = is_file($publicDir . '/login.php');
     </section>
 
     <!-- ====================================================================
+         QR Codes Section (Live Platform & GitHub Repository)
+         ==================================================================== -->
+    <section id="qr-access" class="dg-section dg-section-grey">
+        <div class="container">
+            <div class="text-center mx-auto mb-4" style="max-width: 640px;">
+                <div class="dg-section-eyebrow">Quick Mobile Access</div>
+                <h2 class="h3 mb-2">Scan to Open the Platform or GitHub</h2>
+                <p class="small text-muted mb-0">
+                    Scan either QR code with your phone camera to open the live Django Girls Salone platform or view the source code on GitHub.
+                </p>
+            </div>
+
+            <?php
+                $scheme     = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+                $host       = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
+                $currentUrl = $scheme . '://' . $host . '/';
+                $liveQrSrc  = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' . rawurlencode($currentUrl);
+            ?>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-sm-6 col-md-5 col-lg-4">
+                    <div class="dg-card text-center p-4">
+                        <h3 class="h6 mb-3"><i class="bi bi-qr-code me-2" style="color: var(--brand-orange-dark);"></i>Live System QR Code</h3>
+                        <img src="<?= e($liveQrSrc) ?>"
+                             alt="QR Code to Django Girls Salone Live System"
+                             class="img-fluid rounded-3 border p-2 bg-white mb-3"
+                             style="max-width: 190px;">
+                        <div class="small text-muted text-break"><?= e($currentUrl) ?></div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-5 col-lg-4">
+                    <div class="dg-card text-center p-4">
+                        <h3 class="h6 mb-3"><i class="bi bi-github me-2" style="color: var(--brand-orange-dark);"></i>GitHub Repository QR Code</h3>
+                        <img src="assets/img/qr-github.png"
+                             alt="QR Code to Django Girls Salone GitHub Repository"
+                             class="img-fluid rounded-3 border p-2 bg-white mb-3"
+                             style="max-width: 190px;">
+                        <div class="small">
+                            <a href="https://github.com/lesliemacauley5-star/django-girls-salone" target="_blank" rel="noopener noreferrer" class="fw-semibold">
+                                github.com/lesliemacauley5-star/django-girls-salone
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
          Call-to-Action Banner
          ==================================================================== -->
     <section class="dg-section">
