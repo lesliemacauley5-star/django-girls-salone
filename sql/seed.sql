@@ -3,25 +3,31 @@
 -- Database: djangogirls_salone_db
 --
 -- DEMO CREDENTIALS (CHANGE THESE IMMEDIATELY BEFORE PRODUCTION / DEPLOYMENT):
---   Admin  : admin@gmail.com        / Admin@2026!
---   Mentor : agnes.kamara@gmail.com / Mentor@2026!
---   Member : member@gmail.com       / Member@2026!
+--   Admin 1: joseph.sheriff@gmail.com  / Joseph@2026!
+--   Admin 2: donald.smith@gmail.com    / Donald@2026!
+--   Admin 3: leslie.macauley@gmail.com / Leslie@2026!
+--   Mentor : agnes.kamara@gmail.com    / Mentor@2026!
+--   Member : member@gmail.com          / Member@2026!
 --
 -- Note: All sample entries below are generic placeholders. Replace with
 -- verified Django Girls Salone details where marked [INSERT ...].
 -- ============================================================================
 
--- 1. Demo Users (real PHP password_hash() bcrypt hashes)
+-- 1. Team Admin & Demo Users (real PHP password_hash() bcrypt hashes)
 INSERT INTO users (full_name, email, password_hash, role, is_active) VALUES
-    ('Demo Admin',   'admin@gmail.com',        '$2y$10$Rwuv/Ic2s6gY6x88jjKBwOyRprrMmUtgGMMKdEneYWZnxUzT6khZy', 'admin',  TRUE),
-    ('Agnes Kamara', 'agnes.kamara@gmail.com', '$2y$10$gq7JTgOfgmLtQ1wBG1FAYu6c8nEK3Leq5liYlpkbuUparoXMmQEFy', 'mentor', TRUE),
-    ('Demo Member',  'member@gmail.com',       '$2y$10$pLoDZ.aTipdVWiTEqrms6uQ/w9W6tGz2v09VSxpMXB8fJs9OMjr2G', 'member', TRUE);
+    ('Joseph Sheriff',  'joseph.sheriff@gmail.com',  '$2y$10$BAjgEXfQxsgr77LruDpcmenFhwBx4YXEtJ8Kp1Dzn85obsX/Hf45a', 'admin',  TRUE),
+    ('Agnes Kamara',    'agnes.kamara@gmail.com',    '$2y$10$gq7JTgOfgmLtQ1wBG1FAYu6c8nEK3Leq5liYlpkbuUparoXMmQEFy', 'mentor', TRUE),
+    ('Demo Member',     'member@gmail.com',          '$2y$10$pLoDZ.aTipdVWiTEqrms6uQ/w9W6tGz2v09VSxpMXB8fJs9OMjr2G', 'member', TRUE),
+    ('Donald Smith',    'donald.smith@gmail.com',    '$2y$10$pu/QYSDmIrJVXlq6kuiPIO77iF41F2ZcHDc8tZ/oVOUEpBUzQwXRW', 'admin',  TRUE),
+    ('Leslie Macauley', 'leslie.macauley@gmail.com', '$2y$10$7fnU4CFmH53RV1KoS1j7uum5GNX1vL2EBxcWBDr82.RtcH6UeFcnm', 'admin',  TRUE);
 
 -- 2. Member Profiles
 INSERT INTO member_profiles (user_id, bio, interests, skills, experience_level, location, github_url, linkedin_url, is_available_to_mentor) VALUES
-    (1, 'Platform administrator for Django Girls Salone.',  'Community,Python,Web Development', 'Project Management,PHP,PostgreSQL', 'advanced', 'Freetown, Sierra Leone', '', '', FALSE),
+    (1, 'Platform Administrator for Django Girls Salone.', 'Community,Python,Web Development', 'Project Management,PHP,PostgreSQL', 'advanced', 'Freetown, Sierra Leone', '', '', FALSE),
     (2, 'Experienced software developer based in Freetown, Sierra Leone. Passionate about mentoring beginners in Python, Django, HTML/CSS, and building real web projects.', 'Python,Django,Mentorship,Web Development', 'Python,Django,HTML,CSS,Git', 'advanced', 'Freetown, Sierra Leone', 'https://github.com/agneskamara', 'https://linkedin.com/in/agneskamara', TRUE),
-    (3, 'Sample beginner member excited to learn web programming and build projects.', 'Python,HTML/CSS,Web Development', 'HTML,CSS', 'beginner', 'Freetown, Sierra Leone', '', '', FALSE);
+    (3, 'Sample beginner member excited to learn web programming and build projects.', 'Python,HTML/CSS,Web Development', 'HTML,CSS', 'beginner', 'Freetown, Sierra Leone', '', '', FALSE),
+    (4, 'Platform Administrator for Django Girls Salone.', 'Community,Python,Web Development', 'PHP,PostgreSQL,Administration', 'advanced', 'Freetown, Sierra Leone', '', '', FALSE),
+    (5, 'Platform Administrator for Django Girls Salone.', 'Community,Python,Web Development', 'PHP,PostgreSQL,Administration', 'advanced', 'Freetown, Sierra Leone', '', '', FALSE);
 
 -- 3. Sample Events & Workshops (Sierra Leone / Freetown GMT)
 INSERT INTO events (title, description, event_type, category, event_date, end_date, location, online_link, capacity, status, created_by) VALUES
