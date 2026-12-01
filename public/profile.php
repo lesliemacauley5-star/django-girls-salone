@@ -86,6 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             }
                         }
 
+                        logActivity($pdo, $myUserId, currentUserRole(), 'AVATAR_UPLOAD', 'Uploaded new profile picture');
                         setFlash('success', 'Profile picture updated successfully!');
                         redirect('/profile.php');
                     } else {
@@ -174,6 +175,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Refresh name in active session
                 $_SESSION['user_name'] = $fullName;
+                logActivity($pdo, $myUserId, currentUserRole(), 'PROFILE_UPDATE', 'Updated profile details & interests');
 
                 setFlash('success', 'Your profile has been updated!');
                 redirect('/profile.php');

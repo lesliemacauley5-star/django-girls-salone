@@ -54,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && postValue('action') === 'set_progre
                 ':status' => $status,
             ]);
 
+            logActivity($pdo, $userId, currentUserRole(), 'TRAINING_PROGRESS', 'Course "' . $course['title'] . '" updated to ' . $clamped . '/' . $totalMods . ' (' . $percent . '%)');
             setFlash('success', 'Updated "' . $course['title'] . '" to ' . $clamped . '/' . $totalMods . ' modules (' . $percent . '%). Your Dashboard progress bar is synced!');
         }
     }

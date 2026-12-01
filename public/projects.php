@@ -63,6 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && postValue('action') === 'create_pro
             ':uid'    => $userId,
         ]);
 
+        logActivity($pdo, $userId, currentUserRole(), 'PROJECT_CREATE', 'Submitted project: ' . $title);
         setFlash('success', 'Project "' . $title . '" has been added to the showcase!');
         redirect('/projects.php');
     }

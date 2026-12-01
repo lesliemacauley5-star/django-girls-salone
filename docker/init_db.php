@@ -1,3 +1,4 @@
+a
 <?php
 /**
  * Automatic Database Initializer & Team Admin Sync for Cloud Deployment (docker/init_db.php)
@@ -32,7 +33,20 @@ try {
         $pdo->exec(file_get_contents(dirname(__DIR__) . '/sql/seed.sql'));
         echo "init_db: Schema and seed data applied successfully!\n";
     } else {
-        echo "init_db: Database already initialized. Syncing team admin accounts...\n";
+        echo "init_db: Database already initialized. Syncing schema & team admin accounts...\n";
+
+        $pdo->exec("ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login TIMESTAMP DEFAULT NULL");
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS activity_logs (
+                id         SERIAL PRIMARY KEY,
+                user_id    INTEGER     DEFAULT NULL REFERENCES users(id) ON DELETE SET NULL,
+                user_role  VARCHAR(20) DEFAULT '',
+                action     VARCHAR(80) NOT NULL,
+                details    TEXT        DEFAULT '',
+                ip_address VARCHAR(45) DEFAULT '',
+                created_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
 
         // Replace default Demo Admin with Joseph Sheriff if still present
         $pdo->exec("
@@ -47,8 +61,8 @@ try {
         ");
 
         $admins = [
-            ['Joseph Sheriff',  'joseph.sheriff@gmail.com',  '$2y$10$BAjgEXfQxsgr77LruDpcmenFhwBx4YXEtJ8Kp1Dzn85obsX/Hf45a'],
-            ['Donald Smith',    'donald.smith@gmail.com',    '$2y$10$pu/QYSDmIrJVXlq6kuiPIO77iF41F2ZcHDc8tZ/oVOUEpBUzQwXRW'],
+            ['Joseph Sheriff', 'joseph.sheriff@gmail.com', '$2y$10$BAjgEXfQxsgr77LruDpcmenFhwBx4YXEtJ8Kp1Dzn85obsX/Hf45a'],
+            ['Donald Smith', 'donald.smith@gmail.com', '$2y$10$pu/QYSDmIrJVXlq6kuiPIO77iF41F2ZcHDc8tZ/oVOUEpBUzQwXRW'],
             ['Leslie Macauley', 'leslie.macauley@gmail.com', '$2y$10$7fnU4CFmH53RV1KoS1j7uum5GNX1vL2EBxcWBDr82.RtcH6UeFcnm'],
         ];
 

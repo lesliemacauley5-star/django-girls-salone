@@ -63,6 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && postValue('action') === 'update_tra
                 ':status' => $status,
             ]);
 
+            logActivity($pdo, $userId, currentUserRole(), 'TRAINING_PROGRESS', 'Course #' . $courseId . ' updated to ' . $newMods . '/' . $totalMods . ' (' . $percent . '%)');
             setFlash('success', 'Training progress updated (' . $newMods . '/' . $totalMods . ' modules, ' . $percent . '%).');
         }
     }

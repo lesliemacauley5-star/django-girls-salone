@@ -36,15 +36,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (in_array($newRole, ['member', 'mentor', 'admin'], true)) {
             $pdo->prepare('UPDATE users SET role = :role, updated_at = CURRENT_TIMESTAMP WHERE id = :id')
                 ->execute([':role' => $newRole, ':id' => $targetId]);
+            logActivity($pdo, $adminId, 'admin', 'ADMIN_USER_ROLE', 'Changed user #' . $targetId . ' role to ' . $newRole);
             setFlash('success', 'User role updated to "' . $newRole . '".');
         }
     } elseif ($action === 'toggle_active') {
         $makeActive = postValue('is_active') === '1';
         $pdo->prepare('UPDATE users SET is_active = :act, updated_at = CURRENT_TIMESTAMP WHERE id = :id')
             ->execute([':act' => $makeActive ? 'true' : 'false', ':id' => $targetId]);
+        logActivity($pdo, $adminId, 'admin', 'ADMIN_USER_STATUS', 'User #' . $targetId . ($makeActive ? ' activated' : ' deactivated'));
         setFlash('info', $makeActive ? 'User account activated.' : 'User account deactivated.');
     } elseif ($action === 'delete_user') {
         $pdo->prepare('DELETE FROM users WHERE id = :id')->execute([':id' => $targetId]);
+        logActivity($pdo, $adminId, 'admin', 'ADMIN_USER_DELETE', 'Deleted user #' . $targetId);
         setFlash('info', 'User account permanently deleted.');
     }
 
@@ -66,7 +69,7 @@ if ($search !== '') {
 }
 
 $stmt = $pdo->prepare(
-    'SELECT u.id, u.full_name, u.email, u.role, u.is_active, u.created_at,
+    'SELECT u.id, u.full_name, u.email, u.role, u.is_active, u.last_login, u.created_at,
             mp.experience_level, mp.profile_picture
      FROM users u
      LEFT JOIN member_profiles mp ON mp.user_id = u.id
@@ -121,6 +124,7 @@ require_once dirname(__DIR__) . '/includes/navbar.php';
                             <th>Member</th>
                             <th>Role</th>
                             <th>Status</th>
+                            <th>Last Login</th>
                             <th>Joined</th>
                             <th class="text-end">Actions</th>
                         </tr>
@@ -160,6 +164,7 @@ require_once dirname(__DIR__) . '/includes/navbar.php';
                                         <?= $u['is_active'] ? 'Active' : 'Inactive' ?>
                                     </span>
                                 </td>
+                                <td><?= !empty($u['last_login']) ? e(formatDate($u['last_login'], 'M j, Y g:i A')) : '<span class="text-muted">Never</span>' ?></td>
                                 <td><?= e(formatDate($u['created_at'])) ?></td>
                                 <td class="text-end">
                                     <?php if (!$isSelf): ?>

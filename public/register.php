@@ -117,6 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             $pdo->commit();
+            logActivity($pdo, $newUserId, $old['role'], 'REGISTER', 'New account registered (' . $old['email'] . ')');
 
             setFlash('success', 'Registration successful! You can now log in with your email and password.');
             redirect('/login.php');

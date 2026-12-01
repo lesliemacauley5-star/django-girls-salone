@@ -19,6 +19,7 @@ $adminId = currentUserId();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requireValidCsrf();
     $action = postValue('action');
+    logActivity($pdo, $adminId, 'admin', 'ADMIN_CONTENT', 'Action: ' . $action);
 
     if ($action === 'add_announcement') {
         $title   = postValue('title');

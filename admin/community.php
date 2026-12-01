@@ -18,6 +18,7 @@ $pdo = get_db();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requireValidCsrf();
     $action = postValue('action');
+    logActivity($pdo, currentUserId(), 'admin', 'ADMIN_MODERATION', 'Action: ' . $action);
 
     if ($action === 'unflag_post') {
         $id = filter_input(INPUT_POST, 'post_id', FILTER_VALIDATE_INT);

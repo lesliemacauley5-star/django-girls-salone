@@ -5,6 +5,7 @@
 -- ============================================================================
 
 -- Drop tables in reverse dependency order (safe re-run during development)
+DROP TABLE IF EXISTS activity_logs CASCADE;
 DROP TABLE IF EXISTS mentorships CASCADE;
 DROP TABLE IF EXISTS announcements CASCADE;
 DROP TABLE IF EXISTS comments CASCADE;
@@ -30,6 +31,7 @@ CREATE TABLE users (
     role          VARCHAR(20)  NOT NULL DEFAULT 'member'
                   CHECK (role IN ('member', 'mentor', 'admin')),
     is_active     BOOLEAN      NOT NULL DEFAULT TRUE,
+    last_login    TIMESTAMP    DEFAULT NULL,
     created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -234,9 +236,26 @@ CREATE TABLE mentorships (
     CONSTRAINT uq_mentor_mentee    UNIQUE (mentor_id, mentee_id)
 );
 
+-- ----------------------------------------------------------------------------
+-- 13. activity_logs
+-- Audit trail of user and admin actions (login, logout, events, posts, etc.).
+-- ----------------------------------------------------------------------------
+CREATE TABLE activity_logs (
+    id         SERIAL PRIMARY KEY,
+    user_id    INTEGER     DEFAULT NULL
+               REFERENCES users(id) ON DELETE SET NULL,
+    user_role  VARCHAR(20) DEFAULT '',
+    action     VARCHAR(80) NOT NULL,
+    details    TEXT        DEFAULT '',
+    ip_address VARCHAR(45) DEFAULT '',
+    created_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 -- ============================================================================
 -- INDEXES (for faster lookups, joins, filtering, and analytics queries)
 -- ============================================================================
+CREATE INDEX idx_activity_logs_user          ON activity_logs(user_id);
+CREATE INDEX idx_activity_logs_created       ON activity_logs(created_at DESC);
 CREATE INDEX idx_users_role                  ON users(role);
 CREATE INDEX idx_profiles_experience         ON member_profiles(experience_level);
 CREATE INDEX idx_profiles_mentor_avail       ON member_profiles(is_available_to_mentor);

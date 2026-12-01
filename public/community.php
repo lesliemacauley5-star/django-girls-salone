@@ -54,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':content' => $content,
                 ':cat'     => $category,
             ]);
+            logActivity($pdo, $userId, $userRole, 'POST_CREATE', 'Created forum post: ' . $title);
             setFlash('success', 'Your discussion post has been published!');
             redirect('/community.php');
         }
@@ -126,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'INSERT INTO comments (post_id, user_id, content) VALUES (:pid, :uid, :content)'
             );
             $ins->execute([':pid' => $postId, ':uid' => $userId, ':content' => $content]);
+            logActivity($pdo, $userId, $userRole, 'COMMENT_CREATE', 'Commented on post #' . $postId);
             setFlash('success', 'Reply added to the discussion.');
         } else {
             setFlash('danger', 'Reply cannot be empty.');

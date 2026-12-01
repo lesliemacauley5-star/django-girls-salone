@@ -43,6 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
 
         if ($user && $user['is_active'] && password_verify($password, $user['password_hash'])) {
+            $pdo->prepare('UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = :id')
+                ->execute([':id' => (int) $user['id']]);
+            logActivity($pdo, (int) $user['id'], (string) $user['role'], 'LOGIN', 'User signed in (' . $user['email'] . ')');
+
             loginUser($user);
             setFlash('success', 'Welcome back, ' . $user['full_name'] . '!');
 

@@ -120,3 +120,29 @@ function formatDate(?string $timestamp, string $format = 'M j, Y'): string
         return $timestamp;
     }
 }
+
+/**
+ * Record a user or admin action into PostgreSQL activity_logs.
+ */
+function logActivity(PDO $pdo, ?int $userId, string $role, string $action, string $details = ''): void
+{
+    try {
+        $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? ($_SERVER['REMOTE_ADDR'] ?? '');
+        if (str_contains($ip, ',')) {
+            $ip = trim(explode(',', $ip)[0]);
+        }
+        $stmt = $pdo->prepare(
+            'INSERT INTO activity_logs (user_id, user_role, action, details, ip_address)
+             VALUES (:uid, :role, :action, :details, :ip)'
+        );
+        $stmt->execute([
+            ':uid'     => $userId,
+            ':role'    => mb_substr($role, 0, 20),
+            ':action'  => mb_substr($action, 0, 80),
+            ':details' => $details,
+            ':ip'      => mb_substr($ip, 0, 45),
+        ]);
+    } catch (Throwable $e) {
+        // Never interrupt normal page flow if logging fails
+    }
+}

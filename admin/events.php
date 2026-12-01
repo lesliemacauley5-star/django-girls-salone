@@ -60,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':loc' => $location, ':ol' => mb_substr($onlineLink, 0, 255), ':cap' => $capacity, ':st' => $status,
                     ':id' => $eventId,
                 ]);
+                logActivity($pdo, $adminId, 'admin', 'ADMIN_EVENT_UPDATE', 'Updated event #' . $eventId . ': ' . $title);
                 setFlash('success', 'Event updated successfully.');
             } else {
                 $stmt = $pdo->prepare(
@@ -72,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':loc' => $location, ':ol' => mb_substr($onlineLink, 0, 255), ':cap' => $capacity, ':st' => $status,
                     ':uid' => $adminId,
                 ]);
+                logActivity($pdo, $adminId, 'admin', 'ADMIN_EVENT_CREATE', 'Created event: ' . $title);
                 setFlash('success', 'New event "' . $title . '" created!');
             }
         }
@@ -96,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  WHERE id = :rid"
             );
             $stmt->execute([':st' => $newStatus, ':st2' => $newStatus, ':rid' => $regId]);
+            logActivity($pdo, $adminId, 'admin', 'ADMIN_ATTENDANCE', 'Marked reg #' . $regId . ' as ' . $newStatus);
             setFlash('success', 'Attendance status updated to "' . $newStatus . '".');
         }
         redirect('/admin/events.php?attendees=' . (int) $eventId);

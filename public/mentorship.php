@@ -98,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
         }
 
+        logActivity($pdo, $userId, currentUserRole(), 'MENTORSHIP_REQUEST', 'Requested mentorship from mentor #' . $mentorId . ' (' . $topic . ')');
         setFlash('success', 'Mentorship request sent to ' . $mentor['full_name'] . '!');
         redirect('/mentorship.php');
     } elseif ($action === 'respond_mentorship') {
@@ -121,6 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':uid'    => $userId,
             ]);
             if ($upd->rowCount() > 0) {
+                logActivity($pdo, $userId, currentUserRole(), 'MENTORSHIP_RESPOND', 'Mentorship #' . $mentorshipId . ' set to ' . $allowedMap[$decision]);
                 setFlash('success', 'Mentorship status updated to "' . $allowedMap[$decision] . '".');
             } else {
                 setFlash('danger', 'Unable to update that mentorship request.');

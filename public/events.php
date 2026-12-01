@@ -87,6 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $pdo->commit();
+            logActivity($pdo, $userId, currentUserRole(), 'EVENT_REGISTER', 'Registered for event #' . $eventId . ': ' . $event['title']);
             setFlash('success', 'You have successfully registered for "' . $event['title'] . '"!');
         } catch (PDOException $e) {
             if ($pdo->inTransaction()) {
@@ -106,6 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $upd->execute([':eid' => $eventId, ':uid' => $userId]);
 
         if ($upd->rowCount() > 0) {
+            logActivity($pdo, $userId, currentUserRole(), 'EVENT_CANCEL', 'Cancelled registration for event #' . $eventId);
             setFlash('info', 'Your event registration has been cancelled.');
         } else {
             setFlash('warning', 'No active registration found to cancel.');
