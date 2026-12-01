@@ -122,7 +122,30 @@ function formatDate(?string $timestamp, string $format = 'M j, Y'): string
 }
 
 /**
- * Record a user or admin action into PostgreSQL activity_logs.
+ * Create an unread notification for administrators in admin_notifications.
+ */
+function notifyAdmins(PDO $pdo, ?int $userId, string $eventType, string $title, string $message, string $link = '/admin/index.php'): void
+{
+    try {
+        $stmt = $pdo->prepare(
+            'INSERT INTO admin_notifications (user_id, event_type, title, message, link, is_read)
+             VALUES (:uid, :etype, :title, :msg, :link, FALSE)'
+        );
+        $stmt->execute([
+            ':uid'   => $userId,
+            ':etype' => mb_substr($eventType, 0, 50),
+            ':title' => mb_substr($title, 0, 180),
+            ':msg'   => $message,
+            ':link'  => mb_substr($link, 0, 255),
+        ]);
+    } catch (Throwable $e) {
+        // Never interrupt user actions if notification insert fails
+    }
+}
+
+/**
+ * Record a user or admin action into PostgreSQL activity_logs,
+ * and automatically notify admins for key member/mentor actions.
  */
 function logActivity(PDO $pdo, ?int $userId, string $role, string $action, string $details = ''): void
 {
@@ -142,6 +165,27 @@ function logActivity(PDO $pdo, ?int $userId, string $role, string $action, strin
             ':details' => $details,
             ':ip'      => mb_substr($ip, 0, 45),
         ]);
+
+        // Auto-notify admins whenever a non-admin member/mentor performs an action
+        if ($role !== 'admin') {
+            $notifMap = [
+                'REGISTER'           => ['New Member Registered',      '/admin/users.php'],
+                'EVENT_REGISTER'     => ['New Event Registration',     '/admin/events.php'],
+                'EVENT_CANCEL'       => ['Event Registration Cancelled','/admin/events.php'],
+                'PROJECT_CREATE'     => ['New Project Submitted',      '/admin/content.php'],
+                'POST_CREATE'        => ['New Community Post',         '/admin/community.php'],
+                'POST_FLAG'          => ['Post Flagged for Moderation','/admin/community.php'],
+                'COMMENT_CREATE'     => ['New Forum Comment',          '/admin/community.php'],
+                'MENTORSHIP_REQUEST' => ['New Mentorship Request',     '/admin/index.php'],
+                'TRAINING_PROGRESS'  => ['Training Progress Updated',  '/admin/reports.php'],
+                'PROFILE_UPDATE'     => ['Member Updated Profile',     '/admin/users.php'],
+                'AVATAR_UPLOAD'      => ['Member Uploaded Photo',      '/admin/users.php'],
+            ];
+            if (isset($notifMap[$action])) {
+                [$nTitle, $nLink] = $notifMap[$action];
+                notifyAdmins($pdo, $userId, $action, $nTitle, $details, $nLink);
+            }
+        }
     } catch (Throwable $e) {
         // Never interrupt normal page flow if logging fails
     }

@@ -47,6 +47,18 @@ try {
                 created_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
         ");
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS admin_notifications (
+                id         SERIAL PRIMARY KEY,
+                user_id    INTEGER      DEFAULT NULL REFERENCES users(id) ON DELETE SET NULL,
+                event_type VARCHAR(50)  NOT NULL,
+                title      VARCHAR(180) NOT NULL,
+                message    TEXT         NOT NULL,
+                link       VARCHAR(255) DEFAULT '/admin/index.php',
+                is_read    BOOLEAN      NOT NULL DEFAULT FALSE,
+                created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
 
         // Replace default Demo Admin with Joseph Sheriff if still present
         $pdo->exec("

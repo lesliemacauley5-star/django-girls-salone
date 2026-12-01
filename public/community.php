@@ -116,6 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':reason' => mb_substr($reason !== '' ? $reason : 'Flagged for moderation', 0, 255),
                 ':pid'    => $postId,
             ]);
+            logActivity($pdo, $userId, $userRole, 'POST_FLAG', 'Flagged post #' . $postId . ': ' . $reason);
             setFlash('warning', 'Post has been flagged for administrator moderation. Thank you for helping keep our community welcoming.');
         }
         redirect('/community.php');

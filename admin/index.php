@@ -31,6 +31,15 @@ $flaggedPosts  = (int) $pdo->query('SELECT COUNT(*) FROM community_posts WHERE i
 $activeMentorships  = (int) $pdo->query("SELECT COUNT(*) FROM mentorships WHERE status IN ('active','completed')")->fetchColumn();
 $pendingMentorships = (int) $pdo->query("SELECT COUNT(*) FROM mentorships WHERE status = 'pending'")->fetchColumn();
 
+$unreadNotifs = $pdo->query(
+    'SELECT n.id, n.title, n.message, n.link, n.created_at, u.full_name AS actor_name
+     FROM admin_notifications n
+     LEFT JOIN users u ON u.id = n.user_id
+     WHERE n.is_read = FALSE
+     ORDER BY n.created_at DESC
+     LIMIT 4'
+)->fetchAll();
+
 $recentUsers = $pdo->query(
     'SELECT id, full_name, email, role, is_active, created_at FROM users ORDER BY created_at DESC LIMIT 5'
 )->fetchAll();
@@ -111,6 +120,28 @@ require_once dirname(__DIR__) . '/includes/navbar.php';
                 </div>
             </div>
         </div>
+
+        <?php if (!empty($unreadNotifs)): ?>
+            <div class="dg-card p-3 mb-4" style="border-left: 5px solid var(--brand-orange); background-color: var(--brand-warm-light);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="h6 mb-0"><i class="bi bi-bell-fill me-2" style="color: var(--brand-orange-dark);"></i>New Member Notifications (<?= count($unreadNotifs) ?>)</h2>
+                    <a href="/admin/notifications.php" class="btn btn-sm btn-brand py-0 px-2">View All Notifications</a>
+                </div>
+                <div class="d-grid gap-2">
+                    <?php foreach ($unreadNotifs as $un): ?>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 small border-top pt-2">
+                            <div>
+                                <strong><?= e($un['title']) ?>:</strong> <?= e($un['message']) ?>
+                                <?php if (!empty($un['actor_name'])): ?>
+                                    <span class="text-muted">&mdash; by <?= e($un['actor_name']) ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <span class="text-muted"><?= e(formatDate($un['created_at'], 'M j, g:i A')) ?></span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php endif; ?>
 
         <?php if ($flaggedPosts > 0): ?>
             <div class="alert alert-warning d-flex justify-content-between align-items-center rounded-3 mb-4">

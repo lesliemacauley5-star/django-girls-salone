@@ -5,6 +5,7 @@
 -- ============================================================================
 
 -- Drop tables in reverse dependency order (safe re-run during development)
+DROP TABLE IF EXISTS admin_notifications CASCADE;
 DROP TABLE IF EXISTS activity_logs CASCADE;
 DROP TABLE IF EXISTS mentorships CASCADE;
 DROP TABLE IF EXISTS announcements CASCADE;
@@ -251,9 +252,27 @@ CREATE TABLE activity_logs (
     created_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- ----------------------------------------------------------------------------
+-- 14. admin_notifications
+-- Real-time notifications shown to admins when members register, sign up for
+-- events, submit projects, post/flag discussions, or request mentorship.
+-- ----------------------------------------------------------------------------
+CREATE TABLE admin_notifications (
+    id         SERIAL PRIMARY KEY,
+    user_id    INTEGER      DEFAULT NULL
+               REFERENCES users(id) ON DELETE SET NULL,
+    event_type VARCHAR(50)  NOT NULL,
+    title      VARCHAR(180) NOT NULL,
+    message    TEXT         NOT NULL,
+    link       VARCHAR(255) DEFAULT '/admin/index.php',
+    is_read    BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 -- ============================================================================
 -- INDEXES (for faster lookups, joins, filtering, and analytics queries)
 -- ============================================================================
+CREATE INDEX idx_admin_notif_unread          ON admin_notifications(is_read, created_at DESC);
 CREATE INDEX idx_activity_logs_user          ON activity_logs(user_id);
 CREATE INDEX idx_activity_logs_created       ON activity_logs(created_at DESC);
 CREATE INDEX idx_users_role                  ON users(role);
